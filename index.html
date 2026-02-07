@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Comic Sans MS", cursive;
+    overflow: hidden;
+  }
+
+  .container {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    color: #ff3366;
+  }
+
+  .teddy {
+    width: 180px;
+    margin: 20px 0;
+  }
+
+  .buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    position: relative;
+  }
+
+  button {
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  #yesBtn {
+    background: #ff3366;
+    color: white;
+    z-index: 2;
+    transition: transform 0.3s;
+  }
+
+  #yesBtn:hover {
+    transform: scale(1.15);
+  }
+
+  #noBtn {
+    background: #adb5bd;
+    color: #333;
+    position: fixed; /* allow it to move anywhere on screen */
+    transition: left 0.1s ease, top 0.1s ease; /* fast movement */
+  }
+
+  .floating {
+    position: fixed;
+    top: -50px;
+    font-size: 2rem;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  .dance {
+    width: 300px;
+    margin-top: 20px;
+    border-radius: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <img
+    src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png"
+    class="teddy"
+    alt="Cute Teddy"
+  >
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const container = document.getElementById("container");
+
+// Set NO's initial position nicely next to YES
+window.onload = () => {
+  const yesRect = yesBtn.getBoundingClientRect();
+  noBtn.style.left = (yesRect.right + 20) + "px";
+  noBtn.style.top = yesRect.top + "px";
+}
+
+// Make NO jump anywhere quickly when hovered
+noBtn.addEventListener("mouseenter", () => {
+  const btnWidth = noBtn.offsetWidth;
+  const btnHeight = noBtn.offsetHeight;
+
+  const maxX = window.innerWidth - btnWidth;
+  const maxY = window.innerHeight - btnHeight;
+
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+});
+
+// Floating hearts & roses
+function createLove() {
+  const el = document.createElement("div");
+  el.className = "floating";
+  el.innerText = Math.random() > 0.5 ? "❤️" : "🌹";
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(el);
+
+  setTimeout(() => el.remove(), 6000);
+}
+
+setInterval(createLove, 300);
+
+// YES celebration
+yesBtn.addEventListener("click", () => {
+  container.innerHTML = `
+    <h1>YAYYYY!!! 💖🥰</h1>
+    <h2>You made my heart dance 💃🕺</h2>
+
+    <img
+      src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+      class="dance"
+      alt="Dancing Dog"
+    >
+
+    <p style="font-size:1.6rem;color:#ff3366;">
+      Love you so much Ricky ❤️❤️❤️
+    </p>
+  `;
+});
+</script>
+
+</body>
+</html>
